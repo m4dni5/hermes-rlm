@@ -1,3 +1,16 @@
+[project]
+name = "hermes-recall"
+version = "0.3.0"
+description = "Sub-model reasoning loop over past conversations — search, explore, synthesize"
+requires-python = ">=3.11"
+
+# Directory plugin, not a pip package: the Hermes loader imports this folder
+# in place, so there is nothing to build. PM still includes plugin pyprojects
+# as uv workspace members, which requires a [project] table; keep it
+# metadata-only (no build backend) so uv never tries to build it.
+[tool.uv]
+package = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
